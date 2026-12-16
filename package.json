@@ -1,0 +1,6 @@
+{
+  "name": "openfield",
+  "private": true,
+  "scripts": { "build": "./build.sh" },
+  "dependencies": { "esbuild": "^0.28.2", "three": "^0.170.0" }
+}
