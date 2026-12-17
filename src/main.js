@@ -115,7 +115,7 @@ const V={
   B(){const a=S.pressed;return`<section class="card prs"><span class="sl"><b>Pressed days</b>${a.length?'Kept from your meadow':'Press a day on Today and it lands here'}</span>${a.slice(-5).map((d,i)=>`<button data-a="showp" data-v="${i}"><img src="${d.img}" alt="${d.d}"><b>${d.d}</b></button>`).join('')}${Object.keys(NAME).map(k=>{const c=all(k);return`<figure class="${c?'':'lock'}"><img src="${IMG['s_'+k]}" alt=""><figcaption>${c?NAME[k]:'Not yet'}</figcaption></figure>`}).join('')}</section>`}}};
 const PROMPT=['What was quieter than you expected today?','Who made something easier this week?','What could be half as big and still count?','Where did the light fall?'];
 const all=k=>S.tasks.some(t=>t.done&&t.sp==k)||S.people.some(p=>p.fl.some(f=>f.k==k))||S.notes.some(n=>n.sp==k)||(k=='forget'&&S.water>0);
-const state=i=>{if(i.rain)return'Resting';const g=I.health(i);return g>.8?'In full bloom':g>.55?'Growing well':g>.3?'A little dry':'Needs you'};
+const state=i=>{if(i.rain)return'Resting';if(i.own&&!i.items.length)return'Just planted';const g=I.health(i);return g>.8?'In full bloom':g>.55?'Growing well':g>.3?'A little dry':'Needs you'};
 const grown=s=>s<TODAY?past(s):S.tasks.filter(t=>t.day==s&&t.done).map(t=>t.sp);
 const open=()=>{for(let i=1;i<9;i++)if(!S.tasks.some(t=>t.day==D(i)))return`${fd(D(i),{weekday:'long',month:'long',day:'numeric'})} has nothing in it. Keep it that way?`;return'No empty days this week. Could one thing move?'};
 /* ---------- drawing ---------- */
