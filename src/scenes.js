@@ -56,12 +56,16 @@ export function meadow(X){const{view,stage,ptr}=X;let w;const M={
 /* ============ the islands ============ */
 const ispot=(i,n)=>{const a=(i-(n-1)/2)*(n>3?.62:.8);return[Math.sin(a)*1.38,Math.cos(a)*1.28,a]};
 export function islands(X){const{view,stage,ptr}=X;let w;const I={thumbs:{},
- make(){w=this.w=new World(view.gl,{mound:1,fov:27,cloud:{at:[.2,2.6,0],size:1.9}});w.blur=0;w.born={};w.ang=0;w.va=0;w.lift=0;w.focus=11;lit(w,view.gl);this.th={};for(const i of X.S.isl){const g=THINGS[i.thing]();g.scale.setScalar(i.thing=='house'?1.05:.92);g.position.y=w.h(0,0)-.06;g.visible=false;w.scene.add(g);this.th[i.id]=g}
+ make(){w=this.w=new World(view.gl,{mound:1,fov:27,cloud:{at:[.2,2.6,0],size:1.9}});w.blur=0;w.born={};w.ang=0;w.va=0;w.lift=0;w.focus=11;lit(w,view.gl);this.th={};for(const i of X.S.isl)this.thing(i)
   this.bb=[...Array(5)].map(()=>{const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({transparent:true,depthWrite:false}));m.renderOrder=2;m.visible=false;w.scene.add(m);return m});w.sunv=V(-.55,.75,.5);return w},
- health(i){const k=i.items.reduce((a,h)=>a+h.wk.reduce((x,y)=>x+y,0)+h.done*1.5,0);return cl(k/(i.items.length*5)+(i.rain?.3:0),0,1)},
+ /* each island's glazed thing, made the first time it is needed */
+ thing(i){if(!this.th[i.id]){const g=(THINGS[i.thing]||THINGS.cup)();g.scale.setScalar(i.thing=='house'?1.05:.92);g.position.y=w.h(0,0)-.06;g.visible=false;w.scene.add(g);this.th[i.id]=g}return this.th[i.id]},
+ /* an island someone made and then let go */
+ drop(id){const g=this.th[id];if(g){w.scene.remove(g);delete this.th[id]}delete this.thumbs[id]},
+ health(i){const k=i.items.reduce((a,h)=>a+h.wk.reduce((x,y)=>x+y,0)+h.done*1.5,0);return cl(k/(Math.max(1,i.items.length)*5)+(i.rain?.3:0),0,1)},
  pal(i,k=1){const g=this.health(i),U=w.U,c=(h,d,u)=>u.value.lerp(new T.Color(d).lerp(new T.Color(h),smooth(g)),k);c(i.lush[0],'#6e6330',U.cLo);c(i.lush[1],'#a8924c',U.cMid);c(i.lush[2],'#d6bf7c',U.cTip);U.cDry.value.set('#c9b76c')},
  /* grow an island from its week */
- load(i){w.bare();w.born={};for(const k in this.th)this.th[k].visible=k==i.id;w.U.uHole.value.set(0,0,i.thing=='cup'?.6:.42);this.pal(i);const g=this.health(i),n=i.items.length;w.burst([...i.sp,'daisy'],0,0,{n:30+g*130|0,far:0,r:1.75,s:.46,now:1});
+ load(i){w.bare();w.born={};this.thing(i);for(const k in this.th)this.th[k].visible=k==i.id;w.U.uHole.value.set(0,0,i.thing=='cup'?.6:.42);this.pal(i);const g=this.health(i),n=i.items.length;w.burst([...i.sp,'daisy'],0,0,{n:30+g*130|0,far:0,r:1.75,s:.46,now:1});
   i.items.forEach((h,j)=>{const[x,z]=ispot(j,n),s=h.wk.reduce((a,b)=>a+b,0);if(s)w.burst([i.sp[j%i.sp.length],'daisy'],x,z,{n:s*4,far:0,r:.4,s:.62,now:1});if(h.done)this.bloom(i,h,1)})},
  bloom(i,h,now){if(!w||w.born[h.id]||(this.is!=i&&!now))return;const j=i.items.indexOf(h),[x,z,a]=ispot(j,i.items.length);w.born[h.id]=w.burst([i.sp[j%i.sp.length],i.sp[0]],x,z,{now,n:34,far:20,r:.5,spread:.5,s:.86,pet:110});if(!now)w.turn=-a},
  wilt(h){if(w&&w.born[h.id]){w.wilt(w.born[h.id]);delete w.born[h.id]}},
@@ -71,7 +75,7 @@ export function islands(X){const{view,stage,ptr}=X;let w;const I={thumbs:{},
   w.open=0;w.sky.visible=w.cloud.visible=true;view.w=0;w.ang=a;c.position.copy(s[0]);c.quaternion.copy(s[1]);c.fov=s[2]},
  sun(a){w.U.uSun.value.copy(w.sunv).normalize().applyAxisAngle(V(0,1,0),-a)},
  enter(i){if(!this.is)this.shoot();else if(this.is.id!=i.id)this.shoot(this.is.id);this.show(i);w.lift=calm?0:4.6},
- show(i){this.is=i;this.load(i);w.ang=.5;w.turn=0;w.va=0;this.say(i.n);const o=X.S.isl,k=o.indexOf(i);this.far=[2,3,1,4].map(d=>o[(k+d)%5]).map((f,j)=>({f,x:[-8.4,7.6,-3.9,14.5][j],y:[1.05,2.7,3.75,.2][j],z:[-13,-19,-30,-15][j],s:[3.4,3.1,3,3.6][j]}));this.far.forEach((q,j)=>{const b=this.bb[j];b.material.map=this.thumbs[q.f.id].t;b.material.needsUpdate=true;b.visible=true;b.userData.id=q.f.id});this.bb[4].visible=false},
+ show(i){const o=X.S.isl;for(const f of o)if(!this.thumbs[f.id])this.shoot(f.id);this.is=i;this.load(i);w.ang=.5;w.turn=0;w.va=0;this.say(i.n);const k=o.indexOf(i);this.far=[2,3,1,4].map(d=>o[(k+d)%o.length]).map((f,j)=>({f,x:[-8.4,7.6,-3.9,14.5][j],y:[1.05,2.7,3.75,.2][j],z:[-13,-19,-30,-15][j],s:[3.4,3.1,3,3.6][j]}));this.far.forEach((q,j)=>{const b=this.bb[j];b.material.map=this.thumbs[q.f.id].t;b.material.needsUpdate=true;b.visible=true;b.userData.id=q.f.id});this.bb[4].visible=false},
  /* leave one, rise to the next */
  to(i){if(this.next||i==this.is)return;if(calm){this.shoot(this.is.id);this.show(i);return}this.next=i;this.q=0},
  say(s){document.fonts.load(F).then(()=>{drop(w,this.word);this.word=words(w,s,F,'#ffffff',0,0,0,1);this.word.material.color.setScalar(1.9)})},
