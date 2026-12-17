@@ -65,7 +65,7 @@ export function makeRadio(actx){
    const lg=G(.025);loop(st,B.pink).connect(F('highpass',2800,.5)).connect(lg).connect(st.in);drift(st,lg.gain,.008,.04,[3,6],1.5);
    st.wet.gain.value=.5;
    /* three birds, each with its own song, place in the field and voice */
-   st.birds=[0,1,2].map(i=>({kind:i,pan:rr(-.8,.8)*(i==1?.5:1),vol:rr(.035,.06)*(i==2?.8:1),f:i==1?rr(3800,4600):rr(2300,3300),
+   st.birds=[0,1,2].map(i=>({kind:i,pan:rr(-.8,.8)*(i==1?.5:1),vol:rr(.05,.085)*(i==2?.8:1),f:i==1?rr(3800,4600):rr(2300,3300),
     song:[...Array(2+Math.floor(R()*3))].map(()=>({r:pick([1,1.12,1.26,.9,1.33]),d:rr(.11,.22),up:R()<.6}))}));
    st.next={bird:.6};
    st.tick=(t0,t1)=>{while(st.next.bird<t1){const t=Math.max(t0,st.next.bird);sing(st,pick(st.birds),t);st.next.bird=t+rr(2.2,7.5)}}},
