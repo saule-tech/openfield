@@ -10,3 +10,9 @@ The planner behind [openfield.day](https://openfield.day). Hosted on GitHub Page
 After changing anything in `src/` or `tex/`, run `npm install` once and then `npm run build`, and commit `app.js` together with your change.
 
 Everything a visitor adds is kept in their own browser. Nothing is sent to a server.
+
+## Plus
+
+Plus is a one-time unlock with no accounts and no server (`src/plus.js`). Free keeps 3 islands you make and 3 people you add; Plus removes the limits and adds the year book download.
+
+To switch it on: make a Stripe payment link, set it to redirect after payment to `https://openfield.day/?unlock={CHECKOUT_SESSION_ID}`, paste the link into `PLUS.link` in `src/plus.js`, then build. Until then the app shows Plus as coming soon. The unlock isn't checked against Stripe, so it works on trust.
