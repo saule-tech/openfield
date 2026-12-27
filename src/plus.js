@@ -4,8 +4,8 @@
    and Plus turns on in that browser. Until `link` is filled in, the app shows
    Plus as coming soon and nobody can pay. */
 export const PLUS={
- price:'CA$19',
- link:'https://buy.stripe.com/5kQ6oI6T7exsbQy7Gz8k809',
+ price:'US$19',
+ link:'https://buy.stripe.com/9B6fZifpDdto6we4un8k80a',
  free:{islands:3,people:3}
 };
 /* Pressed-day pictures live in IndexedDB, so a whole year fits (localStorage holds about 5 MB). */
