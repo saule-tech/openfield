@@ -9,7 +9,11 @@ The planner behind [openfield.day](https://openfield.day). Hosted on GitHub Page
 
 After changing anything in `src/` or `tex/`, run `npm install` once and then `npm run build`, and commit `app.js` together with your change.
 
-Everything a visitor adds is kept in their own browser. Nothing is sent to a server.
+Everything a visitor adds is kept in their own browser. Nothing they add is sent to a server.
+
+## Visitor count
+
+Visits are counted with [GoatCounter](https://www.goatcounter.com) (no cookies, no personal data), at the end of `index.html`. It always reports the path `/`, so the address bar, including a Plus `?unlock=` code, is never sent. The numbers are at https://openfield.goatcounter.com once signed in. To change the GoatCounter site, change the `data-goatcounter` address.
 
 ## Plus
 
